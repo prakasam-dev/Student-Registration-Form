@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style1.css" class="css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+</head>
+<body>
+    <div class="container">
+        <h2>Student Registration</h2>
+        <form>
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Name"/><br>
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Email"/><br>
+            <label>Course</label>
+            <input type="text" id="course" placeholder="Course"/><br>
+            <label>Mobile</label>
+            <input type="text" id="mobile" placeholder="Mobile"/><br>
+            <label>Address</label>
+            <input type="text" id="address" placeholder="Address"/><br>
+            <button type="button" onclick="addStudent()">Add / Update</button>
+        </form>
+        <h2>Student List</h2>
+        <table id="studentTable">
+           <!---<thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Mobile</th>
+                <th>address</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><button onclick="editStudent(${index})"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button onclick="deleteStudent(${index})"><i class="fa-solid fa-trash"></i></button></td>
+            </tr>
+            </tbody>--->
+        </table>
+    </div>
+
+    <script>
+        let studentList = [];
+        let selectedIndex = -1;
+
+
+       function addStudent() {
+         const student = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        course: document.getElementById("course").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        address: document.getElementById("address").value.trim()
+    };
+
+    // Validation check
+    if (!student.name || !student.email || !student.course || !student.mobile || !student.address) {
+        alert("Please fill in all fields before adding a student!");
+        return;
+    }
+
+    if (selectedIndex === -1) {
+        studentList.push(student); // Adds new student
+    } else {
+        studentList[selectedIndex] = student; // Updates existing student
+        selectedIndex = -1; // Reset index after update
+    }
+
+    clearForm();
+    displayStudents();
+}
+
+
+        function displayStudents() {
+    const table = document.getElementById("studentTable");
+    table.innerHTML = `<tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Mobile</th>
+        <th>Address</th>
+        <th>Action</th>
+    </tr>`;
+
+    studentList.forEach((student, index) => {
+        table.innerHTML += `<tr>
+            <td>${student.name}</td>
+            <td>${student.email}</td>
+            <td>${student.course}</td>
+            <td>${student.mobile}</td>
+            <td>${student.address}</td>
+            <td>
+                <button onclick="editStudent(${index})"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button onclick="deleteStudent(${index})"><i class="fa-solid fa-trash"></i></button>
+            </td>
+        </tr>`;
+    });
+}
+
+
+        //edit student 
+
+        function editStudent(index) {
+    const student = studentList[index];
+    document.getElementById("name").value = student.name;
+    document.getElementById("email").value = student.email;
+    document.getElementById("course").value = student.course;
+    document.getElementById("mobile").value = student.mobile;
+    document.getElementById("address").value = student.address;
+
+    selectedIndex = index; // Stores the index for updating
+    document.getElementById("name").focus();
+}
+
+
+
+        //delete student
+
+    function deleteStudent(index) {
+    studentList.splice(index, 1); // Removes student at the correct index
+    displayStudents(); // Updates the table
+    confirm("Are you sure to delete this Details?")
+}
+
+
+        //clear input form
+
+        function clearForm() {
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("course").value = "";
+            document.getElementById("mobile").value = "";
+            document.getElementById("address").value = "";
+        }
+
+        //initial display
+
+        window.onload = displayStudents;
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: sans-serif;
+    background: #f4f4f4;
+}
+.container{
+    background: #fff;
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 800px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px;
+    font-weight: bold;
+}
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #e2174a;
+    font-size: 30px;
+}
+label{
+    display: flex;
+    margin-bottom: 5px;
+    width: 100px;
+    padding: 5px;
+    color: #dc3545;
+    font-size: 20px;
+}
+input{
+    width: 100%;
+    margin-bottom: 5px;
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+}
+button{
+    width:80%;
+    background:#0056b3;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 16px;
+    display: block;
+    margin: 30px auto;
+}
+button:hover{
+    background: #e2174a;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    table-layout: fixed;
+    word-wrap: break-word;
+}
+th, td{
+    padding: 10px;
+    border: 1px solid #28a745;
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    height: auto;
+}
+th{
+    background-color: #007bff;
+    color: white;
+}
+td button{
+    padding: 2px 2px;
+    margin: 2px 5px;
+    margin-right: 5px;
+    margin-bottom: 3px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor:pointer;
+    background-color: #dc3545;
+}
+td button:nth-child(1){
+    background-color: #28a745;
+    color: white;
+}
+
+th:nth-child(1), th:nth-child(1){width: 15%;}
+th:nth-child(2), th:nth-child(2){width: 20%;}
+th:nth-child(3), th:nth-child(3){width: 15%;}
+th:nth-child(4), th:nth-child(4){width: 15%;}
+th:nth-child(5), th:nth-child(5){width: 25%;}
+th:nth-child(6), th:nth-child(6){width: 10%;}
+
+/* responsive styles*/
+@media (max-width:768px){
+    table{
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+@media (max-width: 768px) {
+    .container {
+        margin: 20px;
+        padding: 15px;
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 16px;
+        width: auto;
+        margin-bottom: 3px;
+        padding: 0;
+    }
+
+    input {
+        padding: 8px 10px;
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 14px;
+        padding: 8px;
+        margin: 20px 0;
+    }
+
+    th, td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    td button {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+}
+
